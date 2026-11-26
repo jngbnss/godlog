@@ -2,6 +2,7 @@
 # 최신 백업을 빈 Postgres에 복원하고, 운영 DB와 테이블별 행 수가 같은지 확인한다.
 # 저장소 루트에서 실행: infra/backup/restore-rehearsal.sh
 set -euo pipefail
+export MSYS_NO_PATHCONV=1 # Windows Git Bash에서 /backups 경로가 바뀌지 않게
 cd "$(dirname "$0")/../.."
 set -a; . ./.env; set +a
 latest=$(ls -t backups/godlog-*.dump | head -1)
