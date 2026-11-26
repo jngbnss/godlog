@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: godlog
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/godlog}
+    username: ${DB_USER:godlog}
+    password: ${DB_PASSWORD:godlog}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+server:
+  forward-headers-strategy: native
+  servlet:
+    session:
+      timeout: 14d
+      cookie:
+        same-site: lax
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+app:
+  auth:
+    # 로컬 기본값. 운영(prod 프로필)에서는 환경변수가 없으면 기동하지 않는다.
+    username: ${APP_USERNAME:dev}
+    password: ${APP_PASSWORD:dev}
+    remember-me-key: ${REMEMBER_ME_KEY:local-dev-key}
+  backup:
+    status-file: ${BACKUP_STATUS_FILE:/backups/last_backup.txt}

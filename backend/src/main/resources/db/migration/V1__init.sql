@@ -1,5 +1,4 @@
 -- Godlog Flyway V1 (PostgreSQL 16)
--- 구현 시 backend/src/main/resources/db/migration/V1__init.sql 로 옮긴다.
 
 CREATE TABLE goal (
     id            BIGSERIAL PRIMARY KEY,
@@ -95,8 +94,8 @@ CREATE TABLE cs_question (
     field                VARCHAR(10)  NOT NULL CHECK (field IN ('NETWORK','DATABASE','OS','JAVA','SPRING','ETC')),
     parent_id            BIGINT       REFERENCES cs_question(id),
     question             VARCHAR(300) NOT NULL,
-    importance           CHAR(1)      NOT NULL CHECK (importance IN ('S','A','B')),
-    understanding        SMALLINT     NOT NULL DEFAULT 1 CHECK (understanding BETWEEN 1 AND 3),
+    importance           VARCHAR(1)    NOT NULL CHECK (importance IN ('S','A','B')),
+    understanding        INT          NOT NULL DEFAULT 1 CHECK (understanding BETWEEN 1 AND 3),
     review_interval_days INT          CHECK (review_interval_days IS NULL OR review_interval_days BETWEEN 1 AND 120),
     next_review_date     DATE,
     note                 TEXT,

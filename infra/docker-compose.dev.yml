@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: godlog
+      POSTGRES_USER: godlog
+      POSTGRES_PASSWORD: godlog
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - godlog-dev-db:/var/lib/postgresql/data
+volumes:
+  godlog-dev-db:
