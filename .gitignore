@@ -1,0 +1,25 @@
+# secrets / personal
+.env
+.env.*
+!.env.example
+local/
+/backups/
+
+# backend
+backend/build/
+backend/.gradle/
+*.class
+
+# frontend
+node_modules/
+frontend/dist/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# gstack scratch
+.gstack/
