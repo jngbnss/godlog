@@ -25,19 +25,16 @@ cd frontend && npm test            # 프론트 7개
 scripts/smoke.sh                   # 실행 중인 서버에 실제 HTTP로 핵심 흐름 10개
 ```
 
-## 배포 (VM 1대)
+## 매일 쓰기 (집 PC에 띄우기)
 
-1. Docker가 설치된 VM을 만들고 80/443 포트를 연다. 도메인의 A 레코드를 VM IP로 연결한다.
-2. 저장소를 받고 `.env.example`을 `.env`로 복사해 값을 채운다(비밀번호는 bcrypt 해시, 작은따옴표로 감싸기).
-3. 실행:
-   ```bash
-   docker compose -f infra/docker-compose.yml --env-file .env up -d --build
-   scripts/smoke.sh https://<도메인> <아이디> <비밀번호>
-   ```
-4. 백업은 `backups/`에 매일 03:30(KST) 쌓인다. 서버 밖으로 복사하는 cron을 하나 건다(예: `rclone copy backups remote:godlog`).
-5. 첫 주 안에 복구 리허설을 한 번 한다: `infra/backup/restore-rehearsal.sh`
+```bash
+scripts/init-env.sh <아이디> '<비밀번호>'
+docker compose -f infra/docker-compose.yml --env-file .env up -d --build   # http://localhost:8080
+```
+폰에서 쓰기(Tailscale), 클라우드 서버, 백업 복사, 다른 서버로 옮기기는 [배포 가이드](docs/deploy.md)를 본다.
 
 ## 문서
+- [배포 가이드](docs/deploy.md)
 - [설계와 엔지니어링 리뷰](docs/design.md)
 - [구현 명세: ERD, API, 화면](docs/spec.md)
 - [착수 가이드](docs/kickoff.md)
