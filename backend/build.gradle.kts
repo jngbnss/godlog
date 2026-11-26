@@ -41,3 +41,7 @@ dependencies {
 tasks.withType<Test> {
 	useJUnitPlatform()
 }
+
+tasks.jar {
+	enabled = false // bootJar 하나만 만든다
+}

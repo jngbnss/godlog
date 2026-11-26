@@ -38,7 +38,10 @@ public class SecurityConfig {
 
 	@Bean
 	SecurityFilterChain filterChain(HttpSecurity http, UserDetailsService users,
-			@Value("${app.auth.remember-me-key}") String rememberMeKey) throws Exception {
+			@Value("${app.auth.remember-me-key}") String rememberMeKey, Environment env) throws Exception {
+		if (env.acceptsProfiles(Profiles.of("prod")) && rememberMeKey.length() < 32) {
+			throw new IllegalStateException("prod 프로필에서는 REMEMBER_ME_KEY를 32자 이상 임의 문자열로 지정해야 합니다");
+		}
 		http.authorizeHttpRequests(auth -> auth
 				.requestMatchers("/api/auth/login", "/actuator/health").permitAll()
 				.requestMatchers("/api/**").authenticated()

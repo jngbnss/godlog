@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/build
+**/.gradle
+backend/*.log
+frontend/*.log
+.git
+.env
+backups
+local
+docs

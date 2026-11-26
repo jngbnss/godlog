@@ -1,0 +1,21 @@
+# 운영 설정. 값은 모두 환경변수(.env)에서 온다. 기본값이 없으므로 빠지면 기동에 실패한다.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+app:
+  auth:
+    username: ${APP_USERNAME}
+    password: ${APP_PASSWORD}
+    remember-me-key: ${REMEMBER_ME_KEY}
+  backup:
+    status-file: /backups/last_backup.txt
+logging:
+  level:
+    root: INFO

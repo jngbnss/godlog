@@ -1,0 +1,5 @@
+# DOMAIN에 도메인(예: godlog.example.com)을 넣으면 HTTPS 인증서를 자동으로 받는다.
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy app:8080
+}
