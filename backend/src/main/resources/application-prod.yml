@@ -4,11 +4,8 @@ spring:
     url: ${DB_URL}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
-server:
-  servlet:
-    session:
-      cookie:
-        secure: true
+# 쿠키의 Secure 표시는 접속 방식을 따른다. Caddy가 보내는 X-Forwarded-Proto(https)를
+# forward-headers-strategy로 읽으므로 HTTPS 접속이면 자동으로 Secure가 붙는다.
 app:
   auth:
     username: ${APP_USERNAME}
