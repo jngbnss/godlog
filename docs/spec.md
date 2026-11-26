@@ -110,7 +110,7 @@ erDiagram
     }
 ```
 
-DDL은 `docs/V1__init.sql`에 있다. 구현할 때 `backend/src/main/resources/db/migration/`로 그대로 옮긴다.
+DDL은 `backend/src/main/resources/db/migration/V1__init.sql`에 있다.
 
 ---
 

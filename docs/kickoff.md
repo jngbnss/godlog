@@ -1,5 +1,7 @@
 # Godlog 착수 가이드
 
+> 구현 완료(2026-11-26). 실제 구현과 다른 점: Spring Boot 4.2, 로컬 DB 포트 5433, OpenAPI 타입 생성은 컷 순서 4번에 따라 수동 타입(`frontend/src/api/types.ts`)으로 대체, 스키마는 `backend/src/main/resources/db/migration/`. 실행 방법은 README를 본다.
+
 이 문서대로 진행하면 바로 구현을 시작할 수 있다. 규칙과 API는 `docs/spec.md`, 스키마는 `docs/V1__init.sql`을 본다.
 
 ## 0. 준비물
